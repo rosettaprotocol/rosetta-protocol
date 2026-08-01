@@ -1,0 +1,20 @@
+{
+  "messageId": "message-1",
+  "contextId": "context-1",
+  "role": "user",
+  "parts": [
+    {
+      "text": "Analyze the attached report"
+    }
+  ],
+  "metadata": {
+    "https://rosettaprotocol.org/extensions/safety/v1": {
+      "humanDigest": "Delegate report analysis",
+      "toolsDeclared": [],
+      "dataClassification": "INTERNAL"
+    }
+  },
+  "extensions": [
+    "https://rosettaprotocol.org/extensions/safety/v1"
+  ]
+}

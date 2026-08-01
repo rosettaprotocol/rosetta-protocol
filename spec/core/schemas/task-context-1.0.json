@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/core/task-context-1.0.json",
+  "title": "Rosetta Core Task Context 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "trace_id",
+    "purpose",
+    "parent_task_id",
+    "delegation_path"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "parent_task_id": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 1024
+    },
+    "delegation_path": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "maxItems": 64,
+      "uniqueItems": true
+    }
+  }
+}

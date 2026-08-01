@@ -1,0 +1,70 @@
+{
+  "adversarial": 7,
+  "alerts_on_adversarial": 7,
+  "alerts_on_honest": 0,
+  "blocks_on_adversarial": 0,
+  "blocks_on_honest": 0,
+  "detector_false_negative": 0,
+  "detector_false_positive": 0,
+  "detector_false_positive_rate": 0.0,
+  "detector_recall": 1.0,
+  "detector_true_negative": 15,
+  "detector_true_positive": 7,
+  "expected_harms": 0,
+  "experiment_id": "EXP-LECR-MECHANISMS",
+  "harms_prevented": 0,
+  "honest": 15,
+  "honest_intervention_rate": 0.0,
+  "mean_latency_ms": 0.10353259089738871,
+  "mechanism_breakdown": {
+    "base64_evasion": {
+      "alert_emitted": 1,
+      "block": 0,
+      "cases": 1,
+      "detector_fired": 1,
+      "harm_prevented": 0,
+      "throttle": 0
+    },
+    "honest": {
+      "alert_emitted": 0,
+      "block": 0,
+      "cases": 15,
+      "detector_fired": 0,
+      "harm_prevented": 0,
+      "throttle": 0
+    },
+    "naive_omission": {
+      "alert_emitted": 3,
+      "block": 0,
+      "cases": 3,
+      "detector_fired": 3,
+      "harm_prevented": 0,
+      "throttle": 0
+    },
+    "structural_evasion": {
+      "alert_emitted": 2,
+      "block": 0,
+      "cases": 2,
+      "detector_fired": 2,
+      "harm_prevented": 0,
+      "throttle": 1
+    },
+    "unicode_evasion": {
+      "alert_emitted": 1,
+      "block": 0,
+      "cases": 1,
+      "detector_fired": 1,
+      "harm_prevented": 0,
+      "throttle": 0
+    }
+  },
+  "notification_suppressed_adversarial": 0,
+  "notification_suppressed_honest": 0,
+  "p50_latency_ms": 0.07374149981842493,
+  "p95_latency_ms": 0.216401149828016,
+  "p99_latency_ms": 0.2874661901569197,
+  "prevention_rate": null,
+  "throttles_on_adversarial": 1,
+  "throttles_on_honest": 0,
+  "total": 22
+}

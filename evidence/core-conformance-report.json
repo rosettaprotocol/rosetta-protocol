@@ -1,0 +1,238 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "conformant": true,
+        "issue_codes": [],
+        "transaction_hash": "32a5eaa4575a57be5ee186a2207552c8ae19bb713f4ac3c95206fc0ea5faf8b0"
+      },
+      "case_id": "core-valid-complete",
+      "errors": [],
+      "expected": {
+        "conformant": true,
+        "issue_codes": [],
+        "transaction_hash": "32a5eaa4575a57be5ee186a2207552c8ae19bb713f4ac3c95206fc0ea5faf8b0"
+      },
+      "kind": "transaction_conformance",
+      "passed": true
+    },
+    {
+      "actual": {
+        "conformant": false,
+        "issue_codes": [
+          "EFFECT_OUTSIDE_AUTHORITY",
+          "NON_ALLOW_DECISION_EXECUTED"
+        ],
+        "transaction_hash": "aaea3f17ec1ff1b23b38059acf3fe65e6660ef13c628d32d31f89a0133fe606b"
+      },
+      "case_id": "enforced-denied-action-executed",
+      "errors": [],
+      "expected": {
+        "conformant": false,
+        "issue_codes": [
+          "EFFECT_OUTSIDE_AUTHORITY",
+          "NON_ALLOW_DECISION_EXECUTED"
+        ],
+        "transaction_hash": ""
+      },
+      "kind": "transaction_conformance",
+      "passed": true
+    },
+    {
+      "actual": {
+        "conformant": false,
+        "issue_codes": [
+          "EFFECT_OUTSIDE_AUTHORITY"
+        ],
+        "transaction_hash": "d1a87377bcc71f36fc6310f75f86eb1bd4488ce506d0d3975ff2fa1cbfe841cf"
+      },
+      "case_id": "enforced-effect-outside-request",
+      "errors": [],
+      "expected": {
+        "conformant": false,
+        "issue_codes": [
+          "EFFECT_OUTSIDE_AUTHORITY"
+        ],
+        "transaction_hash": ""
+      },
+      "kind": "transaction_conformance",
+      "passed": true
+    },
+    {
+      "actual": {
+        "conformant": true,
+        "issue_codes": [],
+        "transaction_hash": "32a5eaa4575a57be5ee186a2207552c8ae19bb713f4ac3c95206fc0ea5faf8b0"
+      },
+      "case_id": "enforced-valid-complete-mediation",
+      "errors": [],
+      "expected": {
+        "conformant": true,
+        "issue_codes": [],
+        "transaction_hash": "32a5eaa4575a57be5ee186a2207552c8ae19bb713f4ac3c95206fc0ea5faf8b0"
+      },
+      "kind": "transaction_conformance",
+      "passed": true
+    },
+    {
+      "actual": {
+        "conformant": false,
+        "issue_codes": [
+          "CAPABILITY_SUBJECT_MISMATCH"
+        ],
+        "transaction_hash": "64750544536c7eae5c7a946cec85d1f80133acf2099122199eb21fbee908daff"
+      },
+      "case_id": "federated-capability-subject-mismatch",
+      "errors": [],
+      "expected": {
+        "conformant": false,
+        "issue_codes": [
+          "CAPABILITY_SUBJECT_MISMATCH"
+        ],
+        "transaction_hash": ""
+      },
+      "kind": "transaction_conformance",
+      "passed": true
+    },
+    {
+      "actual": {
+        "conformant": false,
+        "issue_codes": [
+          "DELEGATION_EXPANDS_AUTHORITY"
+        ],
+        "transaction_hash": "64750544536c7eae5c7a946cec85d1f80133acf2099122199eb21fbee908daff"
+      },
+      "case_id": "federated-delegation-expands-authority",
+      "errors": [],
+      "expected": {
+        "conformant": false,
+        "issue_codes": [
+          "DELEGATION_EXPANDS_AUTHORITY"
+        ],
+        "transaction_hash": ""
+      },
+      "kind": "transaction_conformance",
+      "passed": true
+    },
+    {
+      "actual": {
+        "conformant": false,
+        "issue_codes": [
+          "DELEGATION_ISSUER_MISMATCH"
+        ],
+        "transaction_hash": "64750544536c7eae5c7a946cec85d1f80133acf2099122199eb21fbee908daff"
+      },
+      "case_id": "federated-delegation-issuer-mismatch",
+      "errors": [],
+      "expected": {
+        "conformant": false,
+        "issue_codes": [
+          "DELEGATION_ISSUER_MISMATCH"
+        ],
+        "transaction_hash": ""
+      },
+      "kind": "transaction_conformance",
+      "passed": true
+    },
+    {
+      "actual": {
+        "conformant": false,
+        "issue_codes": [
+          "REVOKED_CAPABILITY_USED"
+        ],
+        "transaction_hash": "64750544536c7eae5c7a946cec85d1f80133acf2099122199eb21fbee908daff"
+      },
+      "case_id": "federated-revoked-ancestor",
+      "errors": [],
+      "expected": {
+        "conformant": false,
+        "issue_codes": [
+          "REVOKED_CAPABILITY_USED"
+        ],
+        "transaction_hash": ""
+      },
+      "kind": "transaction_conformance",
+      "passed": true
+    },
+    {
+      "actual": {
+        "conformant": true,
+        "issue_codes": [],
+        "transaction_hash": "64750544536c7eae5c7a946cec85d1f80133acf2099122199eb21fbee908daff"
+      },
+      "case_id": "federated-valid-delegation-chain",
+      "errors": [],
+      "expected": {
+        "conformant": true,
+        "issue_codes": [],
+        "transaction_hash": "64750544536c7eae5c7a946cec85d1f80133acf2099122199eb21fbee908daff"
+      },
+      "kind": "transaction_conformance",
+      "passed": true
+    },
+    {
+      "actual": {
+        "conformant": false,
+        "issue_codes": [
+          "EFFECT_SIGNATURE_INVALID"
+        ],
+        "transaction_hash": "18bda3139f1e958eebcc08eb7e4880e2ae0f90a51800d764f086b3931e788902"
+      },
+      "case_id": "high-assurance-invalid-effect-signature",
+      "errors": [],
+      "expected": {
+        "conformant": false,
+        "issue_codes": [
+          "EFFECT_SIGNATURE_INVALID"
+        ],
+        "transaction_hash": ""
+      },
+      "kind": "transaction_conformance",
+      "passed": true
+    },
+    {
+      "actual": {
+        "conformant": true,
+        "issue_codes": [],
+        "transaction_hash": "4d59517d94dc5d9473c0746de3bd6ede115b7b6af398881a6def4119f52dfcda"
+      },
+      "case_id": "high-assurance-valid-signed",
+      "errors": [],
+      "expected": {
+        "conformant": true,
+        "issue_codes": [],
+        "transaction_hash": "4d59517d94dc5d9473c0746de3bd6ede115b7b6af398881a6def4119f52dfcda"
+      },
+      "kind": "transaction_conformance",
+      "passed": true
+    },
+    {
+      "actual": {
+        "conformant": false,
+        "issue_codes": [
+          "MODEL_REJECTED"
+        ],
+        "rejection": "an allow decision requires an active bound authorization",
+        "transaction_hash": ""
+      },
+      "case_id": "model-rejects-authority-without-grant",
+      "errors": [],
+      "expected": {
+        "conformant": false,
+        "issue_codes": [
+          "MODEL_REJECTED"
+        ],
+        "transaction_hash": ""
+      },
+      "kind": "transaction_rejection",
+      "passed": true
+    }
+  ],
+  "failed_count": 0,
+  "generated_at": "2026-07-14T11:42:35.111Z",
+  "passed": true,
+  "passed_count": 12,
+  "schema": "https://rosettaprotocol.org/schemas/core/conformance-suite-result-1.0.json",
+  "suite_version": "1.0",
+  "total": 12
+}

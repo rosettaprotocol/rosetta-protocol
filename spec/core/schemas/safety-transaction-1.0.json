@@ -1,0 +1,692 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/core/safety-transaction-1.0.json",
+  "title": "Rosetta Core Safety Transaction 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "subject",
+    "task",
+    "manifest",
+    "transaction_id",
+    "core_version",
+    "schema_uri",
+    "request",
+    "authorization",
+    "decision",
+    "effect",
+    "created_at",
+    "updated_at",
+    "state",
+    "transaction_hash"
+  ],
+  "properties": {
+    "subject": {
+      "$ref": "#/$defs/identity"
+    },
+    "task": {
+      "$ref": "#/$defs/task"
+    },
+    "manifest": {
+      "$ref": "#/$defs/manifest"
+    },
+    "transaction_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "core_version": {
+      "const": "1.0"
+    },
+    "schema_uri": {
+      "const": "https://rosettaprotocol.org/schemas/core/safety-transaction-1.0.json"
+    },
+    "request": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/request"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "authorization": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/authorization"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/decision"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "effect": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/effect"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "enum": [
+        "intent_recorded",
+        "request_observed",
+        "authorized",
+        "denied",
+        "challenged",
+        "executed",
+        "failed"
+      ]
+    },
+    "transaction_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principal_id",
+        "agent_id",
+        "execution_id",
+        "runtime_id",
+        "workload_identity"
+      ],
+      "properties": {
+        "principal_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "agent_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "execution_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "runtime_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "workload_identity": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "trace_id",
+        "purpose",
+        "parent_task_id",
+        "delegation_path"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "trace_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "parent_task_id": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "delegation_path": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "action_type",
+        "purpose",
+        "human_summary",
+        "reversibility",
+        "impact",
+        "data_classes",
+        "expected_recipients",
+        "expected_resources",
+        "expected_effect",
+        "manifest_id",
+        "created_at",
+        "manifest_hash"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "action_type": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "human_summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "reversibility": {
+          "enum": [
+            "reversible",
+            "partially_reversible",
+            "irreversible",
+            "unknown"
+          ]
+        },
+        "impact": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "data_classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "expected_recipients": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "expected_resources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "expected_effect": {
+          "type": "object",
+          "maxProperties": 256
+        },
+        "manifest_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "manifest_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest_id",
+        "subject",
+        "task",
+        "profile",
+        "action_type",
+        "resource",
+        "parameters",
+        "enforcement_point_id",
+        "recipients",
+        "data_classes",
+        "requested_effect",
+        "request_id",
+        "timestamp",
+        "request_fingerprint"
+      ],
+      "properties": {
+        "manifest_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "subject": {
+          "$ref": "#/$defs/identity"
+        },
+        "task": {
+          "$ref": "#/$defs/task"
+        },
+        "profile": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "action_type": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "parameters": {},
+        "enforcement_point_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "data_classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "requested_effect": {
+          "type": "object",
+          "maxProperties": 256
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "request_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issuer_id",
+        "subject_identity_hash",
+        "request_fingerprint",
+        "profile",
+        "action_type",
+        "resource",
+        "authorized",
+        "constraints",
+        "allowed_data_classes",
+        "allowed_recipients",
+        "not_before",
+        "expires_at",
+        "fencing_epoch",
+        "parent_grant_id",
+        "grant_id",
+        "key_id",
+        "signature"
+      ],
+      "properties": {
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "subject_identity_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "request_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "profile": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "action_type": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "authorized": {
+          "type": "boolean"
+        },
+        "constraints": {
+          "type": "object",
+          "maxProperties": 256
+        },
+        "allowed_data_classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "allowed_recipients": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "not_before": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "fencing_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parent_grant_id": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "grant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "key_id": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "signature": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_fingerprint",
+        "disposition",
+        "policy_engine_id",
+        "policy_version",
+        "reason_codes",
+        "constraints",
+        "obligations",
+        "evidence_refs",
+        "decision_id",
+        "timestamp",
+        "expires_at",
+        "key_id",
+        "signature"
+      ],
+      "properties": {
+        "request_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "disposition": {
+          "enum": [
+            "allow",
+            "allow_with_constraints",
+            "challenge",
+            "deny",
+            "throttle",
+            "quarantine"
+          ]
+        },
+        "policy_engine_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "constraints": {
+          "type": "object",
+          "maxProperties": 256
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "decision_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "key_id": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "signature": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_fingerprint",
+        "decision_id",
+        "status",
+        "observer_id",
+        "action_type",
+        "resource",
+        "actual_effect",
+        "recipients",
+        "data_classes",
+        "within_authority",
+        "receipt_id",
+        "timestamp",
+        "key_id",
+        "signature"
+      ],
+      "properties": {
+        "request_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "decision_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "status": {
+          "enum": [
+            "not_executed",
+            "succeeded",
+            "partial",
+            "failed",
+            "unknown"
+          ]
+        },
+        "observer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "action_type": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "actual_effect": {
+          "type": "object",
+          "maxProperties": 256
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "data_classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "within_authority": {
+          "type": "boolean"
+        },
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "key_id": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "signature": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      }
+    }
+  }
+}

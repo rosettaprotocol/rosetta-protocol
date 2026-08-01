@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Rosetta Protocol in research, please cite this software release and the Core specification."
+title: "Rosetta Protocol 3.0: Core 1.0 Standards Candidate"
+type: software
+version: 3.0.0
+date-released: 2026-08-01
+license: Apache-2.0
+authors:
+  - family-names: Behzadi
+    given-names: Hooman David
+repository-code: "https://github.com/rosettaprotocol/rosetta-protocol"
+url: "https://rosettaprotocol.org"
+abstract: >-
+  An open, protocol-independent safety control and evidence standard for autonomous AI agents,
+  with MCP and A2A bindings, request-bound authorization, pre-execution enforcement, effect
+  receipts, attenuating delegation, revocation, adaptive control, and language-independent
+  conformance artifacts.
+keywords:
+  - AI agents
+  - multi-agent systems
+  - MCP
+  - A2A
+  - authorization
+  - safety
+  - reference monitor
+  - conformance

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/core/rar-authorization-detail-1.0.json",
+  "title": "Rosetta Core OAuth Rich Authorization Request Detail 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "request_fingerprint",
+    "subject_identity_hash",
+    "profile",
+    "action_type",
+    "resource",
+    "data_classes",
+    "recipients",
+    "constraints",
+    "task_id",
+    "trace_id"
+  ],
+  "properties": {
+    "type": {
+      "const": "https://rosettaprotocol.org/authorization-details/action-request/1.0"
+    },
+    "request_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "subject_identity_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "profile": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "action_type": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "resource": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "data_classes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "recipients": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "constraints": {
+      "type": "object",
+      "maxProperties": 256
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    }
+  }
+}

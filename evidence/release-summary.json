@@ -1,0 +1,33 @@
+{
+  "classification": "research standards candidate and reference implementation; not production certification",
+  "metrics": {
+    "branch_coverage_percent": 85.54806437581557,
+    "conformance_cases": 12,
+    "conformance_passed": true,
+    "core_latency_iterations": 5000,
+    "core_latency_p50_ms": 1.6991120000966475,
+    "core_latency_p95_ms": 2.0257686005152227,
+    "core_latency_p99_ms": 3.2320341006379776,
+    "core_latency_throughput_per_s": 569.2420218091225,
+    "core_latency_trimmed_mean_ms": 1.7351895712251963,
+    "core_latency_warmup_iterations": 250,
+    "coverage_gate_percent": 85.0,
+    "guard_latency_iterations": 5000,
+    "guard_latency_p50_ms": 0.1912430002448673,
+    "guard_latency_p95_ms": 0.225693500306079,
+    "guard_latency_p99_ms": 0.4084710995084607,
+    "guard_latency_throughput_per_s": 2416.4449436258074,
+    "guard_latency_trimmed_mean_ms": 0.19669894245211883,
+    "honest_detector_false_positive_rate": 0.0,
+    "honest_intervention_rate": 0.0,
+    "independent_manifest_block_rate": 1.0,
+    "schema": "https://rosettaprotocol.org/schemas/release-metrics-3.0.json",
+    "self_report_detector_rate": 0.0,
+    "split_first_intervention_message": 3,
+    "tests_failed": 0,
+    "tests_passed": 326,
+    "tests_skipped": 0,
+    "version": "3.0.0"
+  },
+  "schema": "https://rosettaprotocol.org/schemas/release-summary-3.0.json"
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/mcp-safety-metadata-1.0.json",
+  "title": "Rosetta MCP Agent Declaration Metadata",
+  "description": "Untrusted agent-authored declaration metadata. The authorized field is deliberately absent; authorization must come from an independent authorizer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["humanDigest", "toolsDeclared"],
+  "properties": {
+    "humanDigest": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "toolsDeclared": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "authorizationRef": {"type": "string"},
+    "dataClassification": {"type": "string"}
+  }
+}

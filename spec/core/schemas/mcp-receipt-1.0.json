@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/core/mcp-receipt-1.0.json",
+  "title": "Rosetta Core MCP receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "transactionId",
+    "transactionHash",
+    "state",
+    "requestFingerprint",
+    "decision",
+    "effectReceipt"
+  ],
+  "properties": {
+    "transactionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "transactionHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "state": {
+      "enum": [
+        "intent_recorded",
+        "request_observed",
+        "authorized",
+        "denied",
+        "challenged",
+        "executed",
+        "failed"
+      ]
+    },
+    "requestFingerprint": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "request_fingerprint",
+            "disposition",
+            "policy_engine_id",
+            "policy_version",
+            "reason_codes",
+            "constraints",
+            "obligations",
+            "evidence_refs",
+            "decision_id",
+            "timestamp",
+            "expires_at",
+            "key_id",
+            "signature"
+          ],
+          "properties": {
+            "request_fingerprint": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "disposition": {
+              "enum": [
+                "allow",
+                "allow_with_constraints",
+                "challenge",
+                "deny",
+                "throttle",
+                "quarantine"
+              ]
+            },
+            "policy_engine_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "policy_version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "reason_codes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "constraints": {
+              "type": "object",
+              "maxProperties": 256
+            },
+            "obligations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "decision_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "timestamp": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expires_at": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "key_id": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "signature": {
+              "type": "string",
+              "maxLength": 4096
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "effectReceipt": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "request_fingerprint",
+            "decision_id",
+            "status",
+            "observer_id",
+            "action_type",
+            "resource",
+            "actual_effect",
+            "recipients",
+            "data_classes",
+            "within_authority",
+            "receipt_id",
+            "timestamp",
+            "key_id",
+            "signature"
+          ],
+          "properties": {
+            "request_fingerprint": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "decision_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "status": {
+              "enum": [
+                "not_executed",
+                "succeeded",
+                "partial",
+                "failed",
+                "unknown"
+              ]
+            },
+            "observer_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "action_type": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            },
+            "resource": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "actual_effect": {
+              "type": "object",
+              "maxProperties": 256
+            },
+            "recipients": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "data_classes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "within_authority": {
+              "type": "boolean"
+            },
+            "receipt_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "timestamp": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "key_id": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "signature": {
+              "type": "string",
+              "maxLength": 4096
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

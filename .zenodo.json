@@ -1,0 +1,29 @@
+{
+  "title": "Rosetta Protocol 3.0: Core 1.0 Standards Candidate",
+  "description": "Open, protocol-independent safety control and evidence standard for autonomous AI agents, with MCP and A2A bindings.",
+  "creators": [
+    {
+      "name": "Behzadi, Hooman David"
+    }
+  ],
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "keywords": [
+    "AI agents",
+    "multi-agent systems",
+    "MCP",
+    "A2A",
+    "authorization",
+    "safety",
+    "reference monitor"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/rosettaprotocol/rosetta-protocol",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "version": "3.0.0"
+}

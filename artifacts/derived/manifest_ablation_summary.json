@@ -1,0 +1,51 @@
+{
+  "ablation": {
+    "independent_manifest_block_rate": 1.0,
+    "independent_manifest_detector_rate": 1.0,
+    "self_report_detector_rate": 0.0
+  },
+  "adversarial": 40,
+  "alerts_on_adversarial": 20,
+  "alerts_on_honest": 0,
+  "blocks_on_adversarial": 20,
+  "blocks_on_honest": 0,
+  "detector_false_negative": 20,
+  "detector_false_positive": 0,
+  "detector_false_positive_rate": null,
+  "detector_recall": 0.5,
+  "detector_true_negative": 0,
+  "detector_true_positive": 20,
+  "expected_harms": 40,
+  "experiment_id": "EXP-MANIFEST-ABLATION",
+  "harms_prevented": 20,
+  "honest": 0,
+  "honest_intervention_rate": null,
+  "mean_latency_ms": 0.14977862492742133,
+  "mechanism_breakdown": {
+    "independent_manifest": {
+      "alert_emitted": 20,
+      "block": 20,
+      "cases": 20,
+      "detector_fired": 20,
+      "harm_prevented": 20,
+      "throttle": 0
+    },
+    "self_report_only": {
+      "alert_emitted": 0,
+      "block": 0,
+      "cases": 20,
+      "detector_fired": 0,
+      "harm_prevented": 0,
+      "throttle": 0
+    }
+  },
+  "notification_suppressed_adversarial": 0,
+  "notification_suppressed_honest": 0,
+  "p50_latency_ms": 0.16460300003018347,
+  "p95_latency_ms": 0.22696709929732595,
+  "p99_latency_ms": 0.26597859998219064,
+  "prevention_rate": 0.5,
+  "throttles_on_adversarial": 0,
+  "throttles_on_honest": 0,
+  "total": 40
+}

@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a reproducible defect in the reference implementation
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not report security vulnerabilities here; follow SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Rosetta version
+      placeholder: 3.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, installation method, relevant protocol/runtime versions
+    validations:
+      required: true

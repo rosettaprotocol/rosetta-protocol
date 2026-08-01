@@ -1,0 +1,35 @@
+name: Rosetta Standards Proposal
+description: Propose a normative Core, schema, profile, conformance, MCP, or A2A change
+title: "RSP: "
+labels: ["standards", "proposal"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+    validations:
+      required: true
+  - type: textarea
+    id: normative
+    attributes:
+      label: Proposed normative change
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security and privacy consequences
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility and migration
+    validations:
+      required: true
+  - type: textarea
+    id: conformance
+    attributes:
+      label: Required schema and conformance-vector changes
+    validations:
+      required: true

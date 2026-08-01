@@ -1,0 +1,27 @@
+name: Research reproduction
+description: Share an independent reproduction, negative result, or external evaluation
+title: "[Reproduction]: "
+labels: ["research", "reproduction"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and methodology
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+    validations:
+      required: true
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: Public artifacts, hashes, or DOI

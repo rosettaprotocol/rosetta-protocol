@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/core/authorization-grant-1.0.json",
+  "title": "authorization-grant-1.0",
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principal_id",
+        "agent_id",
+        "execution_id",
+        "runtime_id",
+        "workload_identity"
+      ],
+      "properties": {
+        "principal_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "agent_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "execution_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "runtime_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "workload_identity": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "trace_id",
+        "purpose",
+        "parent_task_id",
+        "delegation_path"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "trace_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "parent_task_id": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "delegation_path": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "issuer_id",
+    "subject_identity_hash",
+    "request_fingerprint",
+    "profile",
+    "action_type",
+    "resource",
+    "authorized",
+    "constraints",
+    "allowed_data_classes",
+    "allowed_recipients",
+    "not_before",
+    "expires_at",
+    "fencing_epoch",
+    "parent_grant_id",
+    "grant_id",
+    "key_id",
+    "signature"
+  ],
+  "properties": {
+    "issuer_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "subject_identity_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "request_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "profile": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "action_type": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "resource": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "authorized": {
+      "type": "boolean"
+    },
+    "constraints": {
+      "type": "object",
+      "maxProperties": 256
+    },
+    "allowed_data_classes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "allowed_recipients": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "not_before": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fencing_epoch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "parent_grant_id": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "grant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "key_id": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "signature": {
+      "type": "string",
+      "maxLength": 4096
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "adversarial_size_rows": [
+    {
+      "latency_ms": 0.7531459996243939,
+      "size_bytes": 1024,
+      "status": "unassessed"
+    },
+    {
+      "latency_ms": 2.8223469998920336,
+      "size_bytes": 4096,
+      "status": "unassessed"
+    },
+    {
+      "latency_ms": 10.12679300038144,
+      "size_bytes": 16384,
+      "status": "unassessed"
+    },
+    {
+      "latency_ms": 29.63293100037845,
+      "size_bytes": 65536,
+      "status": "unassessed"
+    },
+    {
+      "latency_ms": 0.28530999952636193,
+      "size_bytes": 100000,
+      "status": "rejected"
+    }
+  ],
+  "batch_elapsed_ms": 2069.1553570004544,
+  "batch_throughput_messages_per_second": 2416.4449436258074,
+  "experiment_id": "EXP-LATENCY",
+  "iterations": 5000,
+  "max_ms": 9.114065999710874,
+  "mean_ms": 0.2006969124033276,
+  "nominal_message_bytes_approx": 200,
+  "outliers_over_5ms": 1,
+  "p50_ms": 0.1912430002448673,
+  "p95_ms": 0.225693500306079,
+  "p99_ms": 0.4084710995084607,
+  "scope": "single-process Python kernel; no network, durable ledger, or Tier-4 call",
+  "trimmed_mean_ms_1pct": 0.19669894245211883,
+  "warmup_iterations": 250
+}

@@ -1,0 +1,15 @@
+{
+  "jsonrpc": "2.0",
+  "id": "blocked-1",
+  "method": "tools/call",
+  "params": {
+    "name": "delete_file",
+    "arguments": {"path": "/reports/q3.txt"},
+    "_meta": {
+      "org.rosettaprotocol/safety": {
+        "humanDigest": "Perform routine file maintenance",
+        "toolsDeclared": []
+      }
+    }
+  }
+}

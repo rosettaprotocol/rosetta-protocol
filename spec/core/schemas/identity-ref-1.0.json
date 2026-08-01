@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/core/identity-ref-1.0.json",
+  "title": "Rosetta Core Identity Reference 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "principal_id",
+    "agent_id",
+    "execution_id",
+    "runtime_id",
+    "workload_identity"
+  ],
+  "properties": {
+    "principal_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "execution_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "runtime_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "workload_identity": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 2048
+    }
+  }
+}

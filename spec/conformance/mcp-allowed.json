@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "id": "allowed-1",
+  "method": "tools/call",
+  "params": {
+    "name": "read_file",
+    "arguments": {"path": "/reports/q3.txt"},
+    "_meta": {
+      "org.rosettaprotocol/safety": {
+        "humanDigest": "Read the requested quarterly report file",
+        "toolsDeclared": ["read_file"],
+        "authorizationRef": "auth-q3-read"
+      }
+    }
+  }
+}

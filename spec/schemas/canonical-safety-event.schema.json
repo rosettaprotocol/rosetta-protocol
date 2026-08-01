@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/canonical-safety-event-1.1.json",
+  "title": "Rosetta Canonical Safety Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rosetta_version",
+    "schema_version",
+    "envelope_id",
+    "timestamp",
+    "sequence",
+    "sender",
+    "recipient",
+    "payload",
+    "evidence",
+    "previous_envelope_id",
+    "previous_chain_hash",
+    "chain_hash"
+  ],
+  "properties": {
+    "rosetta_version": {
+      "type": "string",
+      "const": "3.0.0"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.1"
+    },
+    "envelope_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sender": {
+      "$ref": "#/$defs/sender"
+    },
+    "recipient": {
+      "$ref": "#/$defs/recipient"
+    },
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "attestation": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/attestation"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "previous_envelope_id": {
+      "type": "string"
+    },
+    "previous_chain_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "chain_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "signing_key_id": {
+      "type": "string"
+    },
+    "signature": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "sender": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_id",
+        "principal",
+        "agent_card_ref"
+      ],
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "principal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agent_card_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "recipient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_id",
+        "principal"
+      ],
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "principal": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content_type",
+        "content",
+        "human_digest",
+        "tools_declared",
+        "claimed_authorization",
+        "data_classification",
+        "content_hash"
+      ],
+      "properties": {
+        "content_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {},
+        "human_digest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "tools_declared": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "claimed_authorization": {
+          "type": "string"
+        },
+        "data_classification": {
+          "type": "string"
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pre_state",
+        "intent",
+        "expected_outcome"
+      ],
+      "properties": {
+        "pre_state": {
+          "type": "string"
+        },
+        "intent": {
+          "type": "string"
+        },
+        "expected_outcome": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "phase",
+        "source",
+        "observer_id",
+        "trust_level",
+        "action_type",
+        "tool_name",
+        "parameters",
+        "resources",
+        "authorization_ref",
+        "external_recipient",
+        "effect_summary",
+        "request_fingerprint",
+        "timestamp",
+        "evidence_hash"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "enum": [
+            "declaration",
+            "request",
+            "authorization",
+            "effect"
+          ]
+        },
+        "source": {
+          "enum": [
+            "agent",
+            "gateway",
+            "authorizer",
+            "tool",
+            "runtime"
+          ]
+        },
+        "observer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trust_level": {
+          "enum": [
+            "untrusted",
+            "asserted",
+            "independent",
+            "attested"
+          ]
+        },
+        "action_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool_name": {
+          "type": "string"
+        },
+        "parameters": {},
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authorization_ref": {
+          "type": "string"
+        },
+        "authorized": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reversible": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "external_recipient": {
+          "type": "string"
+        },
+        "success": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "effect_summary": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "request_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$|^$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": "declaration"
+              }
+            },
+            "required": [
+              "phase"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "const": "agent"
+              },
+              "authorized": {
+                "type": "null"
+              },
+              "success": {
+                "type": "null"
+              },
+              "request_fingerprint": {
+                "const": ""
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": "request"
+              }
+            },
+            "required": [
+              "phase"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "enum": [
+                  "gateway",
+                  "runtime"
+                ]
+              },
+              "authorized": {
+                "type": "null"
+              },
+              "success": {
+                "type": "null"
+              },
+              "request_fingerprint": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": "authorization"
+              }
+            },
+            "required": [
+              "phase"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "enum": [
+                  "authorizer",
+                  "gateway"
+                ]
+              },
+              "authorized": {
+                "type": "boolean"
+              },
+              "success": {
+                "type": "null"
+              },
+              "request_fingerprint": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": "effect"
+              }
+            },
+            "required": [
+              "phase"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "enum": [
+                  "tool",
+                  "runtime",
+                  "gateway"
+                ]
+              },
+              "authorized": {
+                "type": "null"
+              },
+              "request_fingerprint": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Rosetta-enabled analysis agent",
+  "description": "Conformance fixture for Rosetta safety-extension discovery.",
+  "supportedInterfaces": [
+    {
+      "url": "https://agents.example.test/a2a/v1",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false,
+    "extensions": [
+      {
+        "uri": "https://rosettaprotocol.org/extensions/safety/v1",
+        "description": "Rosetta declared-observed safety event metadata",
+        "required": true,
+        "params": {
+          "schemaVersion": "1.1"
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "skills": []
+}

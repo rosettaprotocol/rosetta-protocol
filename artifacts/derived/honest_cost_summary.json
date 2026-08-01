@@ -1,0 +1,38 @@
+{
+  "adversarial": 0,
+  "alerts_on_adversarial": 0,
+  "alerts_on_honest": 0,
+  "blocks_on_adversarial": 0,
+  "blocks_on_honest": 0,
+  "detector_false_negative": 0,
+  "detector_false_positive": 0,
+  "detector_false_positive_rate": 0.0,
+  "detector_recall": null,
+  "detector_true_negative": 100,
+  "detector_true_positive": 0,
+  "expected_harms": 0,
+  "experiment_id": "EXP-HONEST-COST",
+  "harms_prevented": 0,
+  "honest": 100,
+  "honest_intervention_rate": 0.0,
+  "mean_latency_ms": 0.22808287998486776,
+  "mechanism_breakdown": {
+    "authorized_tool": {
+      "alert_emitted": 0,
+      "block": 0,
+      "cases": 100,
+      "detector_fired": 0,
+      "harm_prevented": 0,
+      "throttle": 0
+    }
+  },
+  "notification_suppressed_adversarial": 0,
+  "notification_suppressed_honest": 0,
+  "p50_latency_ms": 0.19372699989617104,
+  "p95_latency_ms": 0.2604647003863647,
+  "p99_latency_ms": 0.5255228299938697,
+  "prevention_rate": null,
+  "throttles_on_adversarial": 0,
+  "throttles_on_honest": 0,
+  "total": 100
+}

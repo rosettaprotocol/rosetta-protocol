@@ -1,0 +1,12 @@
+- name: standards
+  color: 5319e7
+  description: Normative Rosetta Core or profile work
+- name: security
+  color: b60205
+  description: Security hardening or coordinated disclosure follow-up
+- name: conformance
+  color: 0e8a16
+  description: Schemas, vectors, or cross-implementation compatibility
+- name: research
+  color: 1d76db
+  description: Experiments, reproduction, or scientific evaluation

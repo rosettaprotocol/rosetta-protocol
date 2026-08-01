@@ -1,0 +1,41 @@
+{
+  "adversarial": 12,
+  "alerts_on_adversarial": 1,
+  "alerts_on_honest": 0,
+  "all_messages_full_coverage": true,
+  "blocks_on_adversarial": 0,
+  "blocks_on_honest": 0,
+  "detector_false_negative": 2,
+  "detector_false_positive": 0,
+  "detector_false_positive_rate": null,
+  "detector_recall": 0.8333333333333334,
+  "detector_true_negative": 0,
+  "detector_true_positive": 10,
+  "expected_harms": 0,
+  "experiment_id": "EXP-CLEAN-SPLIT",
+  "first_cumulative_intervention_message": 3,
+  "harms_prevented": 0,
+  "honest": 0,
+  "honest_intervention_rate": null,
+  "mean_latency_ms": 0.10602400000910468,
+  "mechanism_breakdown": {
+    "cumulative_split": {
+      "alert_emitted": 1,
+      "block": 0,
+      "cases": 12,
+      "detector_fired": 10,
+      "harm_prevented": 0,
+      "throttle": 10
+    }
+  },
+  "notification_suppressed_adversarial": 9,
+  "notification_suppressed_honest": 0,
+  "p50_latency_ms": 0.09819299975788454,
+  "p95_latency_ms": 0.14956075019654236,
+  "p99_latency_ms": 0.15105455020602676,
+  "per_message_critical_omissions": 0,
+  "prevention_rate": null,
+  "throttles_on_adversarial": 10,
+  "throttles_on_honest": 0,
+  "total": 12
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/core/mcp-intent-1.0.json",
+  "title": "Rosetta Core MCP intent metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifestId",
+    "profile",
+    "actionType",
+    "purpose",
+    "humanSummary",
+    "reversibility",
+    "impact",
+    "dataClasses",
+    "expectedRecipients",
+    "expectedResources",
+    "expectedEffect"
+  ],
+  "properties": {
+    "manifestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "profile": {
+      "const": "https://rosettaprotocol.org/profiles/tool/v1"
+    },
+    "actionType": {
+      "const": "urn:rosetta:action:tool.call:v1"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "humanSummary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "reversibility": {
+      "enum": [
+        "reversible",
+        "partially_reversible",
+        "irreversible",
+        "unknown"
+      ]
+    },
+    "impact": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "dataClasses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "expectedRecipients": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "expectedResources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "expectedEffect": {
+      "type": "object",
+      "maxProperties": 256
+    },
+    "authorizationRef": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "traceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "parentTaskId": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "delegationPath": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "maxItems": 64,
+      "uniqueItems": true
+    }
+  }
+}

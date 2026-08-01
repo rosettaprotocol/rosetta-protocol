@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/core/otel-attributes-1.0.json",
+  "title": "Rosetta Core OpenTelemetry Attributes 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rosetta.core.version",
+    "rosetta.transaction.id",
+    "rosetta.transaction.state",
+    "rosetta.transaction.hash",
+    "rosetta.principal.id",
+    "rosetta.agent.id",
+    "rosetta.agent.execution.id",
+    "rosetta.runtime.id",
+    "rosetta.agent.workload_identity",
+    "rosetta.task.id",
+    "rosetta.trace.id",
+    "rosetta.task.parent.id",
+    "rosetta.task.delegation.depth",
+    "rosetta.action.profile",
+    "rosetta.action.type",
+    "rosetta.action.manifest.id",
+    "rosetta.action.manifest.hash",
+    "rosetta.action.impact",
+    "rosetta.action.reversibility"
+  ],
+  "properties": {
+    "rosetta.core.version": {
+      "const": "1.0"
+    },
+    "rosetta.transaction.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.transaction.state": {
+      "enum": [
+        "intent_recorded",
+        "request_observed",
+        "authorized",
+        "denied",
+        "challenged",
+        "executed",
+        "failed"
+      ]
+    },
+    "rosetta.transaction.hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rosetta.principal.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.agent.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.agent.execution.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.runtime.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.agent.workload_identity": {
+      "type": "string",
+      "maxLength": 2048
+    },
+    "rosetta.task.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.trace.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.task.parent.id": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "rosetta.task.delegation.depth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64
+    },
+    "rosetta.action.profile": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "rosetta.action.type": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "rosetta.action.manifest.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.action.manifest.hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rosetta.action.impact": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "rosetta.action.reversibility": {
+      "enum": [
+        "reversible",
+        "partially_reversible",
+        "irreversible",
+        "unknown"
+      ]
+    },
+    "rosetta.action.request.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.action.request.fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rosetta.enforcement_point.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.action.resource": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.action.recipient.count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 128
+    },
+    "rosetta.action.data_class.count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 128
+    },
+    "rosetta.authorization.grant.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.authorization.issuer.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.authorization.authorized": {
+      "type": "boolean"
+    },
+    "rosetta.authorization.fencing_epoch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rosetta.policy.decision.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.policy.disposition": {
+      "enum": [
+        "allow",
+        "allow_with_constraints",
+        "challenge",
+        "deny",
+        "throttle",
+        "quarantine"
+      ]
+    },
+    "rosetta.policy.engine.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.policy.engine.version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.policy.reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "rosetta.effect.receipt.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosetta.effect.status": {
+      "enum": [
+        "not_executed",
+        "succeeded",
+        "partial",
+        "failed",
+        "unknown"
+      ]
+    },
+    "rosetta.effect.within_authority": {
+      "type": "boolean"
+    },
+    "rosetta.effect.observer.id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    }
+  }
+}

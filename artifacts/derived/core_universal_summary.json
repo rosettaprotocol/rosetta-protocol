@@ -1,0 +1,16 @@
+{
+  "a2a_binding_resource": "a2a:agent:agent-b",
+  "authorized_effect_within_authority": true,
+  "authorized_forwarded": true,
+  "conformance_cases": 12,
+  "conformance_passed": true,
+  "critical_risk_did_not_expand_authority": true,
+  "denied_blocked_before_forward": true,
+  "denied_recorded_not_executed": true,
+  "discovery_round_trip": true,
+  "experiment_id": "EXP-CORE-UNIVERSAL",
+  "mcp_binding_resource": "mcp:tool:read_file",
+  "shadow_effect_marked_outside_authority": true,
+  "shadow_preserves_counterfactual_block": true,
+  "total": 8
+}

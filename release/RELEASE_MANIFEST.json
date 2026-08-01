@@ -1,0 +1,103 @@
+{
+  "manifest": {
+    "artifacts": [
+      {
+        "path": "DELIVERY_README.txt",
+        "purpose": "Delivery and execution guide",
+        "sha256": "0a82be0cbb446f923bcdb651be75be43d51bdd10a11a26f210eaf8890ea6fa6f",
+        "size_bytes": 2320
+      },
+      {
+        "path": "RELEASE_PUBLIC_KEY.pem",
+        "purpose": "Ed25519 public key for the release manifest",
+        "sha256": "0b07286d27512779f2ff77f5d29df8c1a28422d3fb6dae4fea557a432ee191bb",
+        "size_bytes": 113
+      },
+      {
+        "path": "Rosetta_Core_1.0_Normative_Package.zip",
+        "purpose": "Language-independent schemas, vectors, specification, and discovery example",
+        "sha256": "4e7ade8ea50c90520fc12ac34293ad3afebdb0265c452946537832f1d4f5c613",
+        "size_bytes": 67442
+      },
+      {
+        "path": "Rosetta_Protocol_v3.0_Core_Specification.docx",
+        "purpose": "Editable Core specification",
+        "sha256": "90194c9bfd746600ebb9d2e9fbcb709b88d5c1ea7361210640f6e48f73ebd4bc",
+        "size_bytes": 54068
+      },
+      {
+        "path": "Rosetta_Protocol_v3.0_Core_Specification.pdf",
+        "purpose": "Rendered Core specification",
+        "sha256": "8ca607211260306ee29a0d7215ab0e43a6c902db22b67165bdfdcbd964711bf0",
+        "size_bytes": 351773
+      },
+      {
+        "path": "Rosetta_Protocol_v3.0_Implementation_Verification_Report.docx",
+        "purpose": "Editable verification report",
+        "sha256": "1e2533d465d250f9991f5b2deb0d6702da8fa64fa61cc2167a1b3ebf10579795",
+        "size_bytes": 45571
+      },
+      {
+        "path": "Rosetta_Protocol_v3.0_Implementation_Verification_Report.pdf",
+        "purpose": "Rendered verification report",
+        "sha256": "7a51c013418ac563c3164be71653d080e0bef7c1375b5cd2b472e642f2dda641",
+        "size_bytes": 178818
+      },
+      {
+        "path": "Rosetta_v3.0_Verification_Evidence.zip",
+        "purpose": "Signed experiments, test/static-analysis reports, conformance, and SBOM",
+        "sha256": "6314559081b08f5e5705a50acb27b3220a4a8c47a99cd46e4623c1bc8c2fc4f6",
+        "size_bytes": 318835
+      },
+      {
+        "path": "VERIFY_RELEASE.py",
+        "purpose": "Offline signature and artifact verifier",
+        "sha256": "23464e0f9c34cf5ccd0cd9bcb9cc23f3bef8944dc1ae24ff4f361032ad231d2b",
+        "size_bytes": 1786
+      },
+      {
+        "path": "rosetta-protocol-3.0.0-editable-source.tar.gz",
+        "purpose": "Complete editable source, tests, experiments, schemas, evidence, and reports",
+        "sha256": "df7a3ff59d6326310390df6bad33728c68c1f32739be4f8b668d3a66cddd9f12",
+        "size_bytes": 764135
+      },
+      {
+        "path": "rosetta_protocol-3.0.0-py3-none-any.whl",
+        "purpose": "Installable Python wheel",
+        "sha256": "9e514999f74d01419bcca44bef407d25178b0e867588a333e93efe43134acc64",
+        "size_bytes": 190018
+      },
+      {
+        "path": "rosetta_protocol-3.0.0.tar.gz",
+        "purpose": "Python source distribution",
+        "sha256": "e28b36d6db529b60d33a959d64913e094e481859ef12e525d6be4762c167ca21",
+        "size_bytes": 719004
+      }
+    ],
+    "classification": "research standards candidate and reference implementation; not production certification",
+    "conformance": {
+      "passed": true,
+      "passed_count": 12,
+      "total": 12
+    },
+    "core_version": "1.0",
+    "created_at": "2026-07-14T11:44:25.564170Z",
+    "dependency_advisory": {
+      "reason": "pypi.org DNS unavailable; rerun in networked CI",
+      "status": "INCONCLUSIVE"
+    },
+    "regression_sha256": "e266803eb5235b714f70805f5c000b91bb2ecad3d9c997c89b498bd52a209111",
+    "release_decision": "PASS",
+    "schema": "https://rosettaprotocol.org/schemas/signed-release-manifest-3.0.json",
+    "tests": {
+      "branch_coverage_percent": 85.54806437581557,
+      "failed": 0,
+      "passed": 326,
+      "skipped": 0
+    },
+    "version": "3.0.0"
+  },
+  "public_key_base64": "qAbwxUSYCkEtBPSrZHWd4MdQVtdWN+zypZPoMhAfqBM=",
+  "signature_algorithm": "Ed25519",
+  "signature_base64": "uGhD6rdUVMxNMuG7a35pwQwqeDvjWyWXQBYhrIt/P7HH5EEzybXPuWiNcW5DPo3sVdmjJuDJOnbxs8cxCRoyAA=="
+}

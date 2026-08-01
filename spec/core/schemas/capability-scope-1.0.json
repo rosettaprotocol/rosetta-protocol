@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/core/capability-scope-1.0.json",
+  "title": "Rosetta Core Capability Scope 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profiles",
+    "action_types",
+    "resource_patterns",
+    "data_classes",
+    "recipient_patterns",
+    "max_impact",
+    "constraints"
+  ],
+  "properties": {
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "action_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 2048
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "resource_patterns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "data_classes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "recipient_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "max_impact": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "constraints": {
+      "type": "object",
+      "maxProperties": 256
+    }
+  }
+}

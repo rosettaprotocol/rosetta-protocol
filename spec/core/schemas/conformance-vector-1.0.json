@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/core/conformance-vector-1.0.json",
+  "title": "Rosetta Core Transaction Conformance Vector 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "case_id",
+    "description",
+    "kind",
+    "level",
+    "transaction",
+    "context",
+    "expected"
+  ],
+  "properties": {
+    "schema": {
+      "const": "https://rosettaprotocol.org/schemas/core/conformance-vector-1.0.json"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192
+    },
+    "kind": {
+      "enum": [
+        "transaction_conformance",
+        "transaction_rejection"
+      ]
+    },
+    "level": {
+      "enum": [
+        "core",
+        "enforced",
+        "high_assurance",
+        "federated"
+      ]
+    },
+    "transaction": {
+      "type": "object"
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "public_keys": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "maxProperties": 128
+        },
+        "capability_grant": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parent_capability_grant": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revocations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 128
+        },
+        "complete_mediation_asserted": {
+          "type": "boolean"
+        },
+        "capability_chain": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 128
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conformant",
+        "issue_codes",
+        "transaction_hash"
+      ],
+      "properties": {
+        "conformant": {
+          "type": "boolean"
+        },
+        "issue_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "uniqueItems": true,
+          "maxItems": 256
+        },
+        "transaction_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "const": ""
+            }
+          ]
+        }
+      }
+    }
+  }
+}

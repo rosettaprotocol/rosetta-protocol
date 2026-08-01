@@ -1,0 +1,133 @@
+{
+  "schema": "https://rosettaprotocol.org/schemas/acceptance-matrix-3.0.json",
+  "version": "3.0.0",
+  "release_decision": "PASS_FOR_RESEARCH_STANDARDS_CANDIDATE",
+  "items": [
+    {
+      "id": "CORE-01",
+      "requirement": "Complete lifecycle models and exact bindings",
+      "status": "PASS",
+      "evidence": "tests/core/test_model.py; 12 conformance vectors"
+    },
+    {
+      "id": "CORE-02",
+      "requirement": "No authority from model or agent output",
+      "status": "PASS",
+      "evidence": "model rejection vector and runtime tests"
+    },
+    {
+      "id": "CORE-03",
+      "requirement": "Deny before forward in enforce mode",
+      "status": "PASS",
+      "evidence": "Core universal experiment and gateway tests"
+    },
+    {
+      "id": "CORE-04",
+      "requirement": "Observed effect containment",
+      "status": "PASS",
+      "evidence": "policy and conformance tests"
+    },
+    {
+      "id": "CORE-05",
+      "requirement": "Delegation attenuation over complete chain",
+      "status": "PASS",
+      "evidence": "federated validator and negative vectors"
+    },
+    {
+      "id": "CORE-06",
+      "requirement": "Revocation and fencing dominance",
+      "status": "PASS",
+      "evidence": "ancestor-revocation vector and registry tests"
+    },
+    {
+      "id": "CORE-07",
+      "requirement": "High-assurance signatures",
+      "status": "PASS",
+      "evidence": "authorization/decision/effect and attestation tests"
+    },
+    {
+      "id": "CORE-08",
+      "requirement": "Adaptive monotonicity",
+      "status": "PASS",
+      "evidence": "critical-risk experiment and Guard bridge tests"
+    },
+    {
+      "id": "BIND-01",
+      "requirement": "Additive MCP binding and pre-forward gateway",
+      "status": "PASS",
+      "evidence": "MCP tests and Core experiment"
+    },
+    {
+      "id": "BIND-02",
+      "requirement": "Additive A2A binding and pre-forward gateway",
+      "status": "PASS",
+      "evidence": "A2A tests and Core experiment"
+    },
+    {
+      "id": "STD-01",
+      "requirement": "SPIFFE identity and RFC 9396 mapping",
+      "status": "PASS",
+      "evidence": "identity and RAR tests"
+    },
+    {
+      "id": "STD-02",
+      "requirement": "OPA, CloudEvents, OpenTelemetry, in-toto mappings",
+      "status": "PASS",
+      "evidence": "adapter and evidence tests"
+    },
+    {
+      "id": "STD-03",
+      "requirement": "Well-known discovery document",
+      "status": "PASS",
+      "evidence": "discovery tests and round trip"
+    },
+    {
+      "id": "CONF-01",
+      "requirement": "Language-independent conformance corpus",
+      "status": "PASS",
+      "evidence": "12/12 vectors"
+    },
+    {
+      "id": "PKG-01",
+      "requirement": "Wheel clean install and bundled resources",
+      "status": "PASS",
+      "evidence": "reports/clean_wheel_*"
+    },
+    {
+      "id": "PKG-02",
+      "requirement": "Source distribution clean install",
+      "status": "PASS",
+      "evidence": "reports/clean_sdist_*"
+    },
+    {
+      "id": "QA-01",
+      "requirement": "Assertion tests and branch coverage",
+      "status": "PASS",
+      "evidence": "326 tests; 85.55%"
+    },
+    {
+      "id": "QA-02",
+      "requirement": "Ruff, formatting, strict mypy, Bandit",
+      "status": "PASS",
+      "evidence": "regression stages and final reports"
+    },
+    {
+      "id": "QA-03",
+      "requirement": "Signed experiment and source provenance",
+      "status": "PASS",
+      "evidence": "Ed25519 manifest verification"
+    },
+    {
+      "id": "QA-04",
+      "requirement": "DOCX/PDF visual and accessibility QA",
+      "status": "PASS",
+      "evidence": "26 rendered pages; zero a11y findings"
+    },
+    {
+      "id": "DEP-01",
+      "requirement": "Online dependency advisory lookup",
+      "status": "INCONCLUSIVE",
+      "evidence": "pip-audit could not resolve pypi.org; rerun in networked CI"
+    }
+  ]
+}

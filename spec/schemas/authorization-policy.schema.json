@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/authorization-policy-1.0.json",
+  "title": "Rosetta Static Gateway Authorization Policy",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["authorized", "authorization_ref"],
+    "properties": {
+      "authorized": {"type": "boolean"},
+      "authorization_ref": {"type": "string", "minLength": 1},
+      "reason": {"type": "string"},
+      "authorizer_id": {"type": "string", "minLength": 1}
+    }
+  }
+}

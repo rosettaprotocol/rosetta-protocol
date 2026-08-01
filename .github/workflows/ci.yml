@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e '.[dev]'
+      - run: pytest -q
+      - run: python -m rosetta.core.cli run-bundled-conformance
+
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e '.[dev]'
+      - run: ruff check src tests examples experiments tools adapters.py regression.py rosetta_auto.py rosetta_realworld.py
+      - run: ruff format --check src tests examples experiments tools adapters.py regression.py rosetta_auto.py rosetta_realworld.py
+      - run: mypy src/rosetta
+      - run: bandit -q -r src/rosetta
+      - run: python -m pip check
+      - run: pytest -q --cov=rosetta --cov-branch --cov-report=xml --cov-report=term
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-and-test-results
+          path: |
+            coverage.xml
+            .coverage
+          if-no-files-found: error

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.egg-info/
+
+# Environments and builds
+.venv/
+venv/
+build/
+dist/
+site/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.jks
+private_keys/
+secrets/
+artifacts/private/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local reports and experiment outputs
+reports/local/
+artifacts/runs/
+artifacts/api/
+
+# Keep the public release verification key
+!release/RELEASE_PUBLIC_KEY.pem

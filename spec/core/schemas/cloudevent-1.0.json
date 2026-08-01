@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rosettaprotocol.org/schemas/core/cloudevent-1.0.json",
+  "title": "Rosetta Core CloudEvent",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "data"
+  ],
+  "properties": {
+    "specversion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^org\\.rosettaprotocol\\.core\\."
+    },
+    "subject": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "datacontenttype": {
+      "const": "application/json"
+    },
+    "dataschema": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "rosettacoreversion": {
+      "const": "1.0"
+    },
+    "rosettatransactionid": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "rosettatraceid": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "data": {
+      "type": "object"
+    }
+  }
+}

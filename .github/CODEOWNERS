@@ -1,0 +1,4 @@
+* @rosettaprotocol
+/spec/ @rosettaprotocol
+/src/rosetta/core/ @rosettaprotocol
+/.github/workflows/ @rosettaprotocol

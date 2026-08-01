@@ -1,0 +1,14 @@
+{
+  "batch_elapsed_ms": 8783.610149000197,
+  "batch_throughput_lifecycles_per_second": 569.2420218091225,
+  "experiment_id": "EXP-CORE-LIFECYCLE-LATENCY",
+  "iterations": 5000,
+  "max_ms": 7.7639889996135025,
+  "mean_ms": 1.756179516600423,
+  "p50_ms": 1.6991120000966475,
+  "p95_ms": 2.0257686005152227,
+  "p99_ms": 3.2320341006379776,
+  "scope": "single-process Python Core transaction construction, independent static authorization, deterministic policy decision, in-memory persistence, CloudEvents construction, and effect containment; no network or external PDP",
+  "trimmed_mean_ms_1pct": 1.7351895712251963,
+  "warmup_iterations": 250
+}

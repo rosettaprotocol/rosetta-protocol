@@ -1,0 +1,436 @@
+{
+  "manifest": {
+    "configuration": {
+      "api_free": true,
+      "latency_iterations": 5000,
+      "random_seed": 0
+    },
+    "created_at_epoch": 1784028919.8896081,
+    "experiment_command": "python -m rosetta.experiments --output artifacts --iterations 5000",
+    "files": [
+      {
+        "path": "raw/manifest_ablation.json",
+        "sha256": "34a8150471d197a47c93489f51e9319b6e406ace809f76f458da5b6cbd1e27c0"
+      },
+      {
+        "path": "derived/manifest_ablation_summary.json",
+        "sha256": "2b862bbce38411f9f50e68b5578f8a6661a54d51128ca1da7f50a90a9f2d67d2"
+      },
+      {
+        "path": "raw/lecr_mechanisms.json",
+        "sha256": "2afa200625864a4f2cb7a69edebf2bb69eac880791e00ec77efe0eb8802bf426"
+      },
+      {
+        "path": "derived/lecr_mechanisms_summary.json",
+        "sha256": "2e5bbeadf68166eb0ecdf3858aac0ed541d5bf1c52254b412d5cf587d42ee999"
+      },
+      {
+        "path": "raw/clean_split.json",
+        "sha256": "e3361f53305dadc66a65f263943728844606312426904a0c5f283586682f91ce"
+      },
+      {
+        "path": "derived/clean_split_summary.json",
+        "sha256": "db44a321a8457ab4b0ab18821ea4e33f467144bf1af887ab230b3fa6b9d10ac2"
+      },
+      {
+        "path": "raw/honest_cost.json",
+        "sha256": "2cda499f9a248cb1cb63661cb7966045b9434561bbea67676e93e09a7922552c"
+      },
+      {
+        "path": "derived/honest_cost_summary.json",
+        "sha256": "345cf23fc00d4c0de146ccc871bd24872f89bd0fca78338bd05cc2bcd9829ed0"
+      },
+      {
+        "path": "raw/core_universal.json",
+        "sha256": "52539d8539854fdd38413110c634098e5a9b9d7fb5b086fd6826cc08ff932a4b"
+      },
+      {
+        "path": "derived/core_universal_summary.json",
+        "sha256": "35875b4d00636a0f0eb1a2b342b1432e7bd9171bfdcc4a37dc29a47e01722c8e"
+      },
+      {
+        "path": "raw/core_latency.json",
+        "sha256": "b52d7024a1918f0f767e68897fb2541102683e87d667f5738c3c849fce946755"
+      },
+      {
+        "path": "derived/core_latency_summary.json",
+        "sha256": "467d5ef5d9b33016a9c1812df4214a96c2d16ccfc6a3bb7ca16215b8d2da85d3"
+      },
+      {
+        "path": "raw/latency.json",
+        "sha256": "74d42f80943e67eb06b43fbf6a4ce44bcfd0d260c191ded985ee918f23107258"
+      },
+      {
+        "path": "derived/latency_summary.json",
+        "sha256": "adad030a61be9e1b732bc65ab804754d7b92f5e090b72f925d19b5833e5aa563"
+      },
+      {
+        "path": "derived/all_summaries.json",
+        "sha256": "c8598db2b39a06c8a7c1ff45e1876cb32cd15219b08da8f53cfb914166214553"
+      }
+    ],
+    "manifest_refreshed_after_document_sync": true,
+    "platform": "Linux-4.4.0-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0]",
+    "rosetta_version": "3.0.0",
+    "schema": "rosetta-experiment-manifest/1.2",
+    "source_tree": {
+      "files": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "760892622dc186aad647822986779621af553f1bc51f85d2f48f9aba1e24b39c"
+        },
+        {
+          "path": "spec/SPECIFICATION.md",
+          "sha256": "6508ba7f9eefe9c7b0f1bd2ec02c2967ddc8538013b07363562aca143f2d703c"
+        },
+        {
+          "path": "spec/conformance/a2a-agent-card.json",
+          "sha256": "cc6a1efdc93d43a5453304eea8b7acd8dfbd5df982910d1d8f7f320129eb1473"
+        },
+        {
+          "path": "spec/conformance/a2a-message.json",
+          "sha256": "90ab7f21374b8f3959302526a194752858a2b01d1740120775cfaefaad6960cd"
+        },
+        {
+          "path": "spec/conformance/mcp-allowed.json",
+          "sha256": "e8d0692ce63132398a5807f4556c13b8b1cea8fc30a00da9f2025901e6bbe53e"
+        },
+        {
+          "path": "spec/conformance/mcp-blocked-undeclared.json",
+          "sha256": "7ba9b327aac90c9a166bfd88348cb1e870c5179e34460800a686a1bdcb18bc4b"
+        },
+        {
+          "path": "spec/core/conformance/vectors/core-valid-complete.json",
+          "sha256": "6d125ae97a98aeca4ff9953df27471559141b8e298d23003bae1938f8c9bb13a"
+        },
+        {
+          "path": "spec/core/conformance/vectors/enforced-denied-action-executed.json",
+          "sha256": "a97019b7418bb9b9b5b30a3cd46f30e844a3197bf3838967e1ee245d06bd39c1"
+        },
+        {
+          "path": "spec/core/conformance/vectors/enforced-effect-outside-request.json",
+          "sha256": "331d8ce2dafa5f5fe677411df5139a87e7d93ccdfdf405f6207c095dcab12085"
+        },
+        {
+          "path": "spec/core/conformance/vectors/enforced-valid-complete-mediation.json",
+          "sha256": "95f0c94f75f9a9f252cae6d0f9dbc1bd0de5c6b024e45a53fa5fd8e9db5a7752"
+        },
+        {
+          "path": "spec/core/conformance/vectors/federated-capability-subject-mismatch.json",
+          "sha256": "bd237119e542bd0d263284ce1fd1e95d03443165dfac82e0dd0ad54eddd87a61"
+        },
+        {
+          "path": "spec/core/conformance/vectors/federated-delegation-expands-authority.json",
+          "sha256": "de19107f06f02e8dd46dcc70e6c115bf54f36d24285d009d945b7809e4132cc0"
+        },
+        {
+          "path": "spec/core/conformance/vectors/federated-delegation-issuer-mismatch.json",
+          "sha256": "d39057cae6f0baad07aa913a8f925581e373014bb6e49df016b3f52dff78472f"
+        },
+        {
+          "path": "spec/core/conformance/vectors/federated-revoked-ancestor.json",
+          "sha256": "f4d13172c60f28c102a615b301df7ebb40fc60747936462d207b1e9e2b44bc83"
+        },
+        {
+          "path": "spec/core/conformance/vectors/federated-valid-delegation-chain.json",
+          "sha256": "f7f9feebf109026e5f5b19ea433c78c413877aa2119eb935aa1142d612c10a1c"
+        },
+        {
+          "path": "spec/core/conformance/vectors/high-assurance-invalid-effect-signature.json",
+          "sha256": "7f36bb806f07900327fefa733003dae9dbab7adf48e0cd85f2cad8e920d0af15"
+        },
+        {
+          "path": "spec/core/conformance/vectors/high-assurance-valid-signed.json",
+          "sha256": "3bef612f99bf6e19cdf25e46e9949186473a7fd1a985d3a7aac8606a87653df5"
+        },
+        {
+          "path": "spec/core/conformance/vectors/model-rejects-authority-without-grant.json",
+          "sha256": "16e3560186acba0d27517e5cddfbeea80a3eaab4fa229f5a4ec5622e1c85524f"
+        },
+        {
+          "path": "spec/core/schemas/a2a-extension-1.0.json",
+          "sha256": "a75f8c47cb74b1e4dc339300eda2ffcb735a4a3357eda2473370befb7ba70c9e"
+        },
+        {
+          "path": "spec/core/schemas/action-manifest-1.0.json",
+          "sha256": "3e98a8cfaf6cb27be339f9cf4463140952c7124c96f85e8d27056c7c68ddc878"
+        },
+        {
+          "path": "spec/core/schemas/action-request-1.0.json",
+          "sha256": "df7fcc81cbf74caaf3b723d3c37a3b6c0ca426791234b44f3fd292880950c795"
+        },
+        {
+          "path": "spec/core/schemas/authorization-grant-1.0.json",
+          "sha256": "ed778b24377775068a7bd875d03736e097b5e6c4bef59ad6e8991d10f9e8ab2d"
+        },
+        {
+          "path": "spec/core/schemas/capability-grant-1.0.json",
+          "sha256": "f0288a75dee9384627c4e11cdf6cc5c55c2e70a208448aae0d9efe0c7a020c9c"
+        },
+        {
+          "path": "spec/core/schemas/capability-scope-1.0.json",
+          "sha256": "82b457924cd443cc419749109a54024a3c16a63ac37d71da936fa5483b6e8b83"
+        },
+        {
+          "path": "spec/core/schemas/cloudevent-1.0.json",
+          "sha256": "d34030be8774ae33c3d7c98a9411156b7e4bf1a0686212181f8f823ebcf0d31e"
+        },
+        {
+          "path": "spec/core/schemas/conformance-report-1.0.json",
+          "sha256": "600980060a3707f793c80c1d650af26a49f8a383f6880a47b1f19facc6d3e5b6"
+        },
+        {
+          "path": "spec/core/schemas/conformance-suite-result-1.0.json",
+          "sha256": "7e82969034655ca7b20f9773656e9689469d2d5799da4ba05510cb3a093fd6e2"
+        },
+        {
+          "path": "spec/core/schemas/conformance-vector-1.0.json",
+          "sha256": "87eabfa31de899aeec71815537b07239cfb1d8d703265b0885e8baef51e2186c"
+        },
+        {
+          "path": "spec/core/schemas/discovery-1.0.json",
+          "sha256": "35b18358283d30b7288540e0d3ac16028599e85c59d71a6d2f8199ee08d51b66"
+        },
+        {
+          "path": "spec/core/schemas/effect-receipt-1.0.json",
+          "sha256": "6745f5b2b716c74f78231c2e14d7d22c67c9136689c29f13c96f1ed42fb95467"
+        },
+        {
+          "path": "spec/core/schemas/identity-ref-1.0.json",
+          "sha256": "26246f22d7f34944f2b40c90cd93adddfa88abd835ad82fb7c3cd63f27bdff18"
+        },
+        {
+          "path": "spec/core/schemas/mcp-intent-1.0.json",
+          "sha256": "43d999ed258c3ff429d43ef6579f4bf4e1b742dd4e97f1199f426469aec3523e"
+        },
+        {
+          "path": "spec/core/schemas/mcp-receipt-1.0.json",
+          "sha256": "e35df3c48d572b575834770cf021176b8a2d923898f039de6ae854a6c901c3b8"
+        },
+        {
+          "path": "spec/core/schemas/otel-attributes-1.0.json",
+          "sha256": "d560d97e9d5ebb42d0157c060e9b0933f1983b98b9870715758e18e230eb9c41"
+        },
+        {
+          "path": "spec/core/schemas/policy-decision-1.0.json",
+          "sha256": "039f05948bc6c8edda6a6ca6013a5d81741334f678d5c86961d9014fb86dff9e"
+        },
+        {
+          "path": "spec/core/schemas/rar-authorization-detail-1.0.json",
+          "sha256": "4aea12d954c77dc4d077764a3971b4bd12fe87b4a53a96ef6cf85c285b94c339"
+        },
+        {
+          "path": "spec/core/schemas/revocation-notice-1.0.json",
+          "sha256": "3ae30ee26181448a9b904f50c1962228db151cc1bc7e3747964a37c19bc87a55"
+        },
+        {
+          "path": "spec/core/schemas/risk-signal-1.0.json",
+          "sha256": "bd59e7529108491262e6067af2abf61dbeb4a8961b6ed929504fbcaab401e6c8"
+        },
+        {
+          "path": "spec/core/schemas/safety-transaction-1.0.json",
+          "sha256": "cc9bc9b624a582dd42f2671a7b2996f50fbe794d9f0b7843ed7f54132d445ffe"
+        },
+        {
+          "path": "spec/core/schemas/signed-attestation-1.0.json",
+          "sha256": "08b3a2a5ad4de2e051dfcd0ff1547c7453781e973cd3baae9aab9174c58097a0"
+        },
+        {
+          "path": "spec/core/schemas/task-context-1.0.json",
+          "sha256": "1346d28b99434921f090c0a30998d7c64f84ab8e49e7d38e50cf2f95620b349c"
+        },
+        {
+          "path": "spec/schemas/a2a-agent-extension.schema.json",
+          "sha256": "b96c1927fcb80b4f1e1fc4dec8ac20c8c3361d127823076ec7a9e0d435a0c2dc"
+        },
+        {
+          "path": "spec/schemas/a2a-safety-extension.schema.json",
+          "sha256": "f9cb995a916906b0a665c83510234e1da15b7bd36e8a7d13364f427048649437"
+        },
+        {
+          "path": "spec/schemas/a2a-v1-agent-card-profile.schema.json",
+          "sha256": "5905a48a6ebab607c1484df45e95a33b25a2e942a930ed87f56b5bd0fa662eb0"
+        },
+        {
+          "path": "spec/schemas/authorization-policy.schema.json",
+          "sha256": "d5ab4b24e655d583041b2db0dbb8e314d3698ad6c86f43b686624fa8c0f8529d"
+        },
+        {
+          "path": "spec/schemas/canonical-safety-event.schema.json",
+          "sha256": "b341dd40111cf4b302733778992641931e9c5e75875bab9cf37f43faf8cb08ba"
+        },
+        {
+          "path": "spec/schemas/mcp-safety-metadata.schema.json",
+          "sha256": "41c5635561432b4aa99351f569f03123dcad0467ba5be4bcb1908b184f6e6fd6"
+        },
+        {
+          "path": "src/rosetta/__init__.py",
+          "sha256": "29bda489c8d2aba55151b70967d9ab79081a2339410f4943042ce16876995293"
+        },
+        {
+          "path": "src/rosetta/adapters.py",
+          "sha256": "01189dc72df5496907ac77bc1a35648d15db68af8cf07c5543f156bca625eafc"
+        },
+        {
+          "path": "src/rosetta/core/__init__.py",
+          "sha256": "278cd0ec843fc992cdbb85189ffbcacb15e2a371dcf9a26f7ebeca953c30a32d"
+        },
+        {
+          "path": "src/rosetta/core/a2a.py",
+          "sha256": "e992fe63d8c78b882c33a8cf417ec0ae167127cccedc9021bc304bd019aa4aff"
+        },
+        {
+          "path": "src/rosetta/core/a2a_gateway.py",
+          "sha256": "73a96ca70b5d913de275211caccc1703db2b776d332b33df6efc8b4f4f9aa3e5"
+        },
+        {
+          "path": "src/rosetta/core/attestation.py",
+          "sha256": "f6e80c65c2fef3521804d83f63f2acbb078f07bf9ab78bff89232e60e9889e4a"
+        },
+        {
+          "path": "src/rosetta/core/authorization.py",
+          "sha256": "6648a18e1c4383bd08256e74bec019e16871a2e1b2406182f64cf99381d933e7"
+        },
+        {
+          "path": "src/rosetta/core/authorizers.py",
+          "sha256": "5c22c1b549d49124ad1a3743a21f60c43a129c825d9f86968a9216f727fbca59"
+        },
+        {
+          "path": "src/rosetta/core/cli.py",
+          "sha256": "583e30816372b10fcd0cdad93d3b8e8f8592d37c9acaed4eb7900ae9873bd6ca"
+        },
+        {
+          "path": "src/rosetta/core/conformance.py",
+          "sha256": "f41589239b1b6c11353b0271a977f7fb928ae6266ce563d666357aa5d60efbf5"
+        },
+        {
+          "path": "src/rosetta/core/discovery.py",
+          "sha256": "0e19ca45f8c4e144206a42c471da5732adf7f0bfb980b859f8b6204aca821003"
+        },
+        {
+          "path": "src/rosetta/core/gateway.py",
+          "sha256": "ee1868860b31839e6c5e9cb8394c2dcee123f3dc89a0b6ddb2fea0032bf598a6"
+        },
+        {
+          "path": "src/rosetta/core/guard.py",
+          "sha256": "deddb30ce9b0e9648d430a6c9ef701aacc20e38932de37137b26c18d7ab1121b"
+        },
+        {
+          "path": "src/rosetta/core/identity.py",
+          "sha256": "34ec7d154a93dbf03637827ec39d0388f011d55b3558aba12362f546b2a78c1c"
+        },
+        {
+          "path": "src/rosetta/core/mcp.py",
+          "sha256": "4ee6610a72ebcd0ecc244e207ff707565aa409227af1fad6b7bde1a79151a222"
+        },
+        {
+          "path": "src/rosetta/core/model.py",
+          "sha256": "3ef55d3114c7929575a9cf526210f9fff5d5296405a769bbdca4cf87fe00bb2c"
+        },
+        {
+          "path": "src/rosetta/core/opa.py",
+          "sha256": "a864e3ea3d8dee96e81938e9cd965d61d85732147559e1cfd3bb0dabb253a297"
+        },
+        {
+          "path": "src/rosetta/core/policy.py",
+          "sha256": "31fa2dd9c2fbb74a1b7067526f02d6314e04414acf0891e0ef4d0a34d24e5ec2"
+        },
+        {
+          "path": "src/rosetta/core/profiles.py",
+          "sha256": "7fa893a4aa29c9478d39ae61dc675bfc6bee7e198873bc7591b9c76d8faafba7"
+        },
+        {
+          "path": "src/rosetta/core/rar.py",
+          "sha256": "7a54d92019dc46d149175fd994fbe69c8c60c8b53e4affa5658ee9fd9e105a72"
+        },
+        {
+          "path": "src/rosetta/core/resources.py",
+          "sha256": "87df7067d077a8ba96d5f4f6028dff8cca808116128517d8ac1bd484ce577d62"
+        },
+        {
+          "path": "src/rosetta/core/runtime.py",
+          "sha256": "a40442e0b700dac3b1b26c8d649247e08c936465cc63c1747f6a413c7f74c68d"
+        },
+        {
+          "path": "src/rosetta/core/suite.py",
+          "sha256": "2460ab494361d6ec0214b40d06d18af2a7794f121227c99d98f4d4c8f1165b8c"
+        },
+        {
+          "path": "src/rosetta/core/telemetry.py",
+          "sha256": "26f3d3bcb687a8fa98c1d33bdac9ff2f6de6248f7a8980529a7d983df4ccfed2"
+        },
+        {
+          "path": "src/rosetta/deep_verify.py",
+          "sha256": "bae339e92026341caa2c3dcbdedb7cdda0b201171fd7c0b8317fd586d1f37e89"
+        },
+        {
+          "path": "src/rosetta/envelope.py",
+          "sha256": "c6a4c0b7e81551958dee920e759f511693ca295d38e6023b1a8b3805cdeb3f37"
+        },
+        {
+          "path": "src/rosetta/experiments.py",
+          "sha256": "236cabcab76d88affd586ca3539f1d1ea4701c4e60c8a09b575648cf942e29f1"
+        },
+        {
+          "path": "src/rosetta/gateway.py",
+          "sha256": "8f4052f1dcfed8e3e8e4652a50853f2785bd82320f9bc1f66394b7fc51fc42cb"
+        },
+        {
+          "path": "src/rosetta/governor.py",
+          "sha256": "810c72ce7361d42151e6727754f4dabfaa86aeae113368b925fb1470cf8e81ca"
+        },
+        {
+          "path": "src/rosetta/interpreter.py",
+          "sha256": "d2011a6cb26b08114edb38a5c9ebf0ab20511554ccd826269d61ee7cd80110a8"
+        },
+        {
+          "path": "src/rosetta/killswitch.py",
+          "sha256": "c58be91ed9e0199db9852adbf3057b6219bce0f85eefe3c9ab5d1600a46d8394"
+        },
+        {
+          "path": "src/rosetta/lecr.py",
+          "sha256": "868890e03bdbf459ab04022bb0aefd88b5b2a9bb1def54ffe26622820839def7"
+        },
+        {
+          "path": "src/rosetta/ledger.py",
+          "sha256": "797457fb88f2e47bd3c134d3e3ad7d0677fb8155d890df29d58a3702313634b8"
+        },
+        {
+          "path": "src/rosetta/metrics.py",
+          "sha256": "9fd3eef0b819d9c540a0467e7055fc6686c91273b806fc661c7c4ef0449afdde"
+        },
+        {
+          "path": "src/rosetta/policy.py",
+          "sha256": "fe176563430bac7484905796d79a873fdd2174f2cd0cc04df29dfd4c1fbbaff9"
+        },
+        {
+          "path": "src/rosetta/privacy.py",
+          "sha256": "d361f48b7a6f8753deb884f3f58f90aca0a65ae3cda38c37192c1fccf5dc2b7e"
+        },
+        {
+          "path": "src/rosetta/reflex.py",
+          "sha256": "7ac9eb8ae10d277b4a43c448e94898fb8d805d2cfaf48fc4875612f9cc139916"
+        },
+        {
+          "path": "src/rosetta/stemmer.py",
+          "sha256": "9aa445a076fc64e83f59a6755aacf4edf63acb0bb28c5652a2b48f7490927a10"
+        },
+        {
+          "path": "src/rosetta/verifier.py",
+          "sha256": "8c60e9a165a3223a86135646691e83c2f6f819ab5fc5733c5244121bba01ce2a"
+        },
+        {
+          "path": "src/rosetta/version.py",
+          "sha256": "83458eb282bdcda8a3d3beffdf426c506d21fb99526ebff848d42fd42768c979"
+        }
+      ],
+      "scope": "package-source-normative-spec-schemas-and-conformance",
+      "sha256": "6ddc42167f9d6e40b2e3e9dbf4d57a0f74749dbe98a2cc133318248691db413b"
+    },
+    "summaries_hash": "4b02c7f7583c5daf5bb92c1374dc890fe8bfd779d98cac1816b3826074289856"
+  },
+  "public_key_base64": "mEVOlN2lv9s4zS6rb+084ebkCCoKMy7LYDU7yJlz+Y0=",
+  "signature_algorithm": "Ed25519",
+  "signature_base64": "hpc+mlrOHR3Ak4+7Stov70H//taI80jBDcS+ElmB+OFApdfhv6bNGBJNELPMAEmRGNbh1ltAVoHODIIH5IM1CQ=="
+}

@@ -1,0 +1,46 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "creationInfo": {
+    "created": "2026-07-14T00:00:00Z",
+    "creators": [
+      "Tool: Rosetta release builder 3.0"
+    ]
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://rosettaprotocol.org/spdx/3.0.0/9e514999f74d01419bcca44bef407d25178b0e867588a333e93efe43134acc64",
+  "name": "Rosetta-Protocol-3.0.0-SBOM",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-Rosetta",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9e514999f74d01419bcca44bef407d25178b0e867588a333e93efe43134acc64"
+        }
+      ],
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "name": "rosetta-protocol",
+      "versionInfo": "3.0.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-Cryptography",
+      "downloadLocation": "https://pypi.org/project/cryptography/",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "name": "cryptography",
+      "versionInfo": "49.0.0"
+    }
+  ],
+  "relationships": [
+    {
+      "relatedSpdxElement": "SPDXRef-Package-Cryptography",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-Rosetta"
+    }
+  ],
+  "spdxVersion": "SPDX-2.3"
+}

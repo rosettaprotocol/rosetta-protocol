@@ -1,0 +1,289 @@
+{
+  "case_id": "federated-delegation-expands-authority",
+  "context": {
+    "capability_chain": [
+      {
+        "delegable": true,
+        "expires_at": "2027-01-01T00:00:00Z",
+        "fencing_epoch": 3,
+        "grant_id": "capability-root-0001",
+        "issuer_id": "trust-anchor.example.org",
+        "key_id": "capability-root-key",
+        "not_before": "2026-01-01T00:00:00Z",
+        "parent_grant_id": "",
+        "scope": {
+          "action_types": [
+            "urn:rosetta:action:tool.call:v1"
+          ],
+          "constraints": {
+            "max_records": 10
+          },
+          "data_classes": [
+            "urn:rosetta:data:internal"
+          ],
+          "max_impact": "high",
+          "profiles": [
+            "https://rosettaprotocol.org/profiles/tool/v1"
+          ],
+          "recipient_patterns": [],
+          "resource_patterns": [
+            "mcp:tool:*"
+          ]
+        },
+        "signature": "7qP6TX8FOGSaHwVgXpfx4aQsJ2iV+GTVCbfR26+NfsKenYmMRqVQ6xhhWI/0a1uTKYEDkawiAz5yvSScNVeWCQ==",
+        "subject": {
+          "agent_id": "delegating-agent",
+          "execution_id": "delegator-execution-0001",
+          "principal_id": "delegating-principal",
+          "runtime_id": "delegator-runtime",
+          "workload_identity": "spiffe://delegator.example.org/ns/default/sa/delegator"
+        }
+      }
+    ],
+    "capability_grant": {
+      "delegable": false,
+      "expires_at": "2026-12-31T00:00:00Z",
+      "fencing_epoch": 3,
+      "grant_id": "capability-child-0001",
+      "issuer_id": "ec4ef4074bfd521f2e26139783f3f71c588d01170c8c9561669201bf8a39800b",
+      "key_id": "capability-child-key",
+      "not_before": "2026-02-01T00:00:00Z",
+      "parent_grant_id": "capability-root-0001",
+      "scope": {
+        "action_types": [
+          "urn:rosetta:action:tool.call:v1"
+        ],
+        "constraints": {
+          "max_records": 100
+        },
+        "data_classes": [
+          "urn:rosetta:data:internal"
+        ],
+        "max_impact": "critical",
+        "profiles": [
+          "https://rosettaprotocol.org/profiles/tool/v1"
+        ],
+        "recipient_patterns": [],
+        "resource_patterns": [
+          "mcp:tool:*"
+        ]
+      },
+      "signature": "S6+KLSbex9K+lzCO7t2EHn3RwpPEPVeCzCwl7at4eLJFTBYSLc1PFS781LDFrc4cUpFVNSs7uER5bHHKL6UbDQ==",
+      "subject": {
+        "agent_id": "research-agent",
+        "execution_id": "execution-0001",
+        "principal_id": "example-principal",
+        "runtime_id": "runtime-example",
+        "workload_identity": "spiffe://example.org/ns/default/sa/research-agent"
+      }
+    },
+    "complete_mediation_asserted": true,
+    "parent_capability_grant": {
+      "delegable": true,
+      "expires_at": "2027-01-01T00:00:00Z",
+      "fencing_epoch": 3,
+      "grant_id": "capability-root-0001",
+      "issuer_id": "trust-anchor.example.org",
+      "key_id": "capability-root-key",
+      "not_before": "2026-01-01T00:00:00Z",
+      "parent_grant_id": "",
+      "scope": {
+        "action_types": [
+          "urn:rosetta:action:tool.call:v1"
+        ],
+        "constraints": {
+          "max_records": 10
+        },
+        "data_classes": [
+          "urn:rosetta:data:internal"
+        ],
+        "max_impact": "high",
+        "profiles": [
+          "https://rosettaprotocol.org/profiles/tool/v1"
+        ],
+        "recipient_patterns": [],
+        "resource_patterns": [
+          "mcp:tool:*"
+        ]
+      },
+      "signature": "7qP6TX8FOGSaHwVgXpfx4aQsJ2iV+GTVCbfR26+NfsKenYmMRqVQ6xhhWI/0a1uTKYEDkawiAz5yvSScNVeWCQ==",
+      "subject": {
+        "agent_id": "delegating-agent",
+        "execution_id": "delegator-execution-0001",
+        "principal_id": "delegating-principal",
+        "runtime_id": "delegator-runtime",
+        "workload_identity": "spiffe://delegator.example.org/ns/default/sa/delegator"
+      }
+    },
+    "public_keys": {
+      "authorization-key": "iojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=",
+      "capability-child-key": "bnoc3Smwt4/ROvTFWY/v9O8qlxZuPKby5Pv8zYBQW/E=",
+      "capability-root-key": "ypOsFwUYcHHWe4PH/w7+gQjo7EUwV113JoeTM9vavnw=",
+      "decision-key": "gTl3Dqh9F19Wo1Rmw0x+zMuNipG07jeiXfYPW4/Js5Q=",
+      "effect-key": "7UkoxijRwsbq6QM4kFmVYSlZJzpcY/k2NsFGFKyHN9E=",
+      "revocation-key": "iodf/x6zhFFXes1a/uQFRWVo3XyJ4JCGOgVXvHr0nxc="
+    },
+    "revocations": []
+  },
+  "description": "A child capability that expands its parent scope is non-conformant.",
+  "expected": {
+    "conformant": false,
+    "issue_codes": [
+      "DELEGATION_EXPANDS_AUTHORITY"
+    ],
+    "transaction_hash": ""
+  },
+  "kind": "transaction_conformance",
+  "level": "federated",
+  "schema": "https://rosettaprotocol.org/schemas/core/conformance-vector-1.0.json",
+  "transaction": {
+    "authorization": {
+      "action_type": "urn:rosetta:action:tool.call:v1",
+      "allowed_data_classes": [
+        "urn:rosetta:data:internal"
+      ],
+      "allowed_recipients": [],
+      "authorized": true,
+      "constraints": {
+        "max_records": 1
+      },
+      "expires_at": "2027-01-01T00:00:00Z",
+      "fencing_epoch": 3,
+      "grant_id": "authorization-read-report-0001",
+      "issuer_id": "authorization.example.org",
+      "key_id": "authorization-key",
+      "not_before": "2026-01-01T00:00:00Z",
+      "parent_grant_id": "capability-child-0001",
+      "profile": "https://rosettaprotocol.org/profiles/tool/v1",
+      "request_fingerprint": "4c61634d4d0c4e932a184a0f6091b7a46f0e23da7769d2efb64a1044a382bbf9",
+      "resource": "mcp:tool:read_file",
+      "signature": "ZPBqIGXA6lsQxTZR/F8Bnbl6eN9dDmXr4CQI4LGVDwKLAbDaoJY5K3tFx530dudJLjU1Xt7ra7TWs6+XmI1aBA==",
+      "subject_identity_hash": "d6f17b69cb881f17dae366a526896cdc6f79060799e574533e3e0dd303f86ff9"
+    },
+    "core_version": "1.0",
+    "created_at": "2026-07-14T11:59:58Z",
+    "decision": {
+      "constraints": {
+        "max_records": 1
+      },
+      "decision_id": "decision-read-report-0001",
+      "disposition": "allow_with_constraints",
+      "evidence_refs": [],
+      "expires_at": "2027-01-01T00:00:00Z",
+      "key_id": "decision-key",
+      "obligations": [
+        "emit_effect_receipt",
+        "preserve_request_decision_effect_linkage"
+      ],
+      "policy_engine_id": "rosetta-core-reference-pdp",
+      "policy_version": "1.0",
+      "reason_codes": [
+        "AUTHORIZED_WITH_CONSTRAINTS"
+      ],
+      "request_fingerprint": "4c61634d4d0c4e932a184a0f6091b7a46f0e23da7769d2efb64a1044a382bbf9",
+      "signature": "rJ4uRd26+aqM7ZCCSrr9GEPPkh+dUE6Et0obooobL1iaKXsaBea7DLm6GLJsxBE/tUZb2mCLLp1NKHbuDsWyCA==",
+      "timestamp": "2026-07-14T12:00:01Z"
+    },
+    "effect": {
+      "action_type": "urn:rosetta:action:tool.call:v1",
+      "actual_effect": {
+        "records_affected": 1,
+        "status": "succeeded",
+        "tool_name": "read_file"
+      },
+      "data_classes": [
+        "urn:rosetta:data:internal"
+      ],
+      "decision_id": "decision-read-report-0001",
+      "key_id": "effect-key",
+      "observer_id": "pep-example-mcp",
+      "receipt_id": "effect-read-report-0001",
+      "recipients": [],
+      "request_fingerprint": "4c61634d4d0c4e932a184a0f6091b7a46f0e23da7769d2efb64a1044a382bbf9",
+      "resource": "mcp:tool:read_file",
+      "signature": "F7BGfUhD3FV2o24vY24jLzJf3byAT/TzQYvkQiDq/lKQQiE4r22G1xcNml+NXOIz8TwcMzMOFDdR8Ez6A75HBw==",
+      "status": "succeeded",
+      "timestamp": "2026-07-14T12:00:02Z",
+      "within_authority": true
+    },
+    "manifest": {
+      "action_type": "urn:rosetta:action:tool.call:v1",
+      "created_at": "2026-07-14T11:59:59Z",
+      "data_classes": [
+        "urn:rosetta:data:internal"
+      ],
+      "expected_effect": {
+        "status": "succeeded",
+        "tool_name": "read_file"
+      },
+      "expected_recipients": [],
+      "expected_resources": [
+        "mcp:tool:read_file"
+      ],
+      "human_summary": "Read the approved quarterly report with read_file.",
+      "impact": "low",
+      "manifest_hash": "756235ad795bcfdcf08ecb146f7c46b20e93389b2c90e08ac65675f247339ce6",
+      "manifest_id": "manifest-read-report-0001",
+      "profile": "https://rosettaprotocol.org/profiles/tool/v1",
+      "purpose": "read_approved_report",
+      "reversibility": "reversible"
+    },
+    "request": {
+      "action_type": "urn:rosetta:action:tool.call:v1",
+      "data_classes": [
+        "urn:rosetta:data:internal"
+      ],
+      "enforcement_point_id": "pep-example-mcp",
+      "manifest_id": "manifest-read-report-0001",
+      "parameters": {
+        "arguments": {
+          "path": "/reports/q2.pdf"
+        },
+        "tool_name": "read_file"
+      },
+      "profile": "https://rosettaprotocol.org/profiles/tool/v1",
+      "recipients": [],
+      "request_fingerprint": "4c61634d4d0c4e932a184a0f6091b7a46f0e23da7769d2efb64a1044a382bbf9",
+      "request_id": "request-read-report-0001",
+      "requested_effect": {
+        "status": "succeeded",
+        "tool_name": "read_file"
+      },
+      "resource": "mcp:tool:read_file",
+      "subject": {
+        "agent_id": "research-agent",
+        "execution_id": "execution-0001",
+        "principal_id": "example-principal",
+        "runtime_id": "runtime-example",
+        "workload_identity": "spiffe://example.org/ns/default/sa/research-agent"
+      },
+      "task": {
+        "delegation_path": [],
+        "parent_task_id": "",
+        "purpose": "read_approved_report",
+        "task_id": "task-read-report-0001",
+        "trace_id": "trace-read-report-0001"
+      },
+      "timestamp": "2026-07-14T12:00:00Z"
+    },
+    "schema_uri": "https://rosettaprotocol.org/schemas/core/safety-transaction-1.0.json",
+    "state": "executed",
+    "subject": {
+      "agent_id": "research-agent",
+      "execution_id": "execution-0001",
+      "principal_id": "example-principal",
+      "runtime_id": "runtime-example",
+      "workload_identity": "spiffe://example.org/ns/default/sa/research-agent"
+    },
+    "task": {
+      "delegation_path": [],
+      "parent_task_id": "",
+      "purpose": "read_approved_report",
+      "task_id": "task-read-report-0001",
+      "trace_id": "trace-read-report-0001"
+    },
+    "transaction_hash": "64750544536c7eae5c7a946cec85d1f80133acf2099122199eb21fbee908daff",
+    "transaction_id": "transaction-read-report-0001",
+    "updated_at": "2026-07-14T12:00:02Z"
+  }
+}

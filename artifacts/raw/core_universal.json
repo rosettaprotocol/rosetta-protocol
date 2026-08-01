@@ -1,0 +1,49 @@
+[
+  {
+    "case": "authorized_enforce",
+    "effect_within_authority": true,
+    "should_forward": true,
+    "would_block": false
+  },
+  {
+    "case": "denied_enforce",
+    "effect_status": "not_executed",
+    "should_forward": false,
+    "would_block": true
+  },
+  {
+    "case": "denied_shadow",
+    "effect_within_authority": false,
+    "should_forward": true,
+    "would_block": true
+  },
+  {
+    "case": "critical_risk_tightens",
+    "reason_codes": [
+      "CRITICAL_RISK_SIGNAL",
+      "experiment.critical"
+    ],
+    "should_forward": false,
+    "would_block": true
+  },
+  {
+    "case": "mcp_binding",
+    "manifest_bound": true,
+    "resource": "mcp:tool:read_file"
+  },
+  {
+    "case": "a2a_binding",
+    "recipient_bound": true,
+    "resource": "a2a:agent:agent-b"
+  },
+  {
+    "case": "normative_conformance",
+    "passed": true,
+    "total": 12
+  },
+  {
+    "case": "discovery_round_trip",
+    "document_hash": "8b91f1d5c740f1c3027c34fec27b0029fc6ae3db4fffaddafa1aea817c3fcd3e",
+    "passed": true
+  }
+]
